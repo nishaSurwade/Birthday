@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A romantic birthday surprise">
+  <title>Happy Birthday, My Love ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="loader" class="loader">
+    <div class="loader-heart">♥</div>
+    <p>Preparing something special for you...</p>
+    <div class="loading-bar"><span></span></div>
+  </div>
+
+  <canvas id="particleCanvas"></canvas>
+  <div id="heartTrail"></div>
+
+  <nav class="navbar">
+    <a class="logo" href="#home">♡ Us</a>
+    <button class="menu-btn" aria-label="Open menu">☰</button>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#memories">Memories</a>
+      <a href="#story">Our Story</a>
+      <a href="#reasons">Reasons</a>
+      <a href="#letter">Love Letter</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#surprise">Surprise</a>
+    </div>
+  </nav>
+
+  <audio id="audio" loop preload="auto">
+    <source src="birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+  <main>
+    <section id="home" class="hero section">
+      <div class="hero-glow"></div>
+      <div class="hero-content reveal">
+        <span class="eyebrow">A little surprise made with love</span>
+        <div class="hero-heart">♥</div>
+        <h1>Happy Birthday,<br><span id="boyfriendName">My Love</span> <span class="pink">❤️</span></h1>
+        <p id="heroMessage">Today isn't just another day... it's the day my favorite person was born.</p>
+        <button class="primary-btn" data-scroll="#memories">Start Your Surprise <span>♡</span></button>
+      </div>
+      <div class="scroll-hint">scroll to discover ↓</div>
+    </section>
+
+    <section id="memories" class="section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Moments I never want to forget</span>
+        <h2>Our Beautiful Memories <span>❤️</span></h2>
+        <p>Every picture has a little piece of our story.</p>
+      </div>
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <section id="story" class="section soft-section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Chapter by chapter</span>
+        <h2>Our Story <span>✨</span></h2>
+      </div>
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+    <section id="reasons" class="section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Just a few of them...</span>
+        <h2>Reasons Why I Love You <span>💗</span></h2>
+      </div>
+      <div id="reasonsGrid" class="reasons-grid"></div>
+    </section>
+
+    <section id="countdown" class="section countdown-section">
+      <div class="section-heading reveal">
+        <h2>Counting Every Moment With You<span>💕♾️</span></h2>
+      </div>
+      <div class="countdown reveal">
+        <div><strong id="days">00</strong><span>Days</span></div>
+        <div><strong id="hours">00</strong><span>Hours</span></div>
+        <div><strong id="minutes">00</strong><span>Minutes</span></div>
+        <div><strong id="seconds">00</strong><span>Seconds</span></div>
+      </div>
+      <p id="countdownMessage" class="countdown-message"></p>
+    </section>
+
+    <section id="envelope" class="section soft-section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">There is something hidden here...</span>
+        <h2>A Secret From My Heart <span>💌</span></h2>
+      </div>
+      <div class="envelope-wrap reveal">
+        <div id="envelope" class="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-paper">❤️</div>
+          <div class="envelope-body"></div>
+        </div>
+        <button id="openLetterBtn" class="primary-btn">Open My Heart ❤️</button>
+        <div id="secretMessage" class="secret-message"></div>
+      </div>
+    </section>
+
+    <section id="letter" class="section">
+      <div class="letter-card reveal">
+        <span class="eyebrow">Written just for you</span>
+        <h2>For My Most Precious Person ❤️</h2>
+        <div id="loveLetter" class="love-letter"></div>
+        <div class="signature">Forever yours,<br><span>❤️</span></div>
+      </div>
+    </section>
+
+    <section id="game" class="section soft-section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">A tiny challenge</span>
+        <h2>Match Our Hearts <span>🎮</span></h2>
+        <p>Find all the matching pairs.</p>
+      </div>
+      <div class="game-stats"><span>Moves: <b id="moves">0</b></span><span>Pairs: <b id="pairs">0</b>/4</span></div>
+      <div id="memoryGame" class="memory-game"></div>
+      <button id="restartGame" class="secondary-btn">Restart Game</button>
+      <p id="gameResult" class="game-result"></p>
+    </section>
+
+    <section id="quiz" class="section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">How well do you know us?</span>
+        <h2>Couple Quiz <span>💞</span></h2>
+      </div>
+      <div class="quiz-card glass reveal">
+        <div class="quiz-top"><span id="quizProgress">Question 1 of 5</span><div class="progress"><span id="quizProgressBar"></span></div></div>
+        <h3 id="quizQuestion"></h3>
+        <div id="quizAnswers" class="quiz-answers"></div>
+        <button id="nextQuiz" class="primary-btn" disabled>Next Question</button>
+        <div id="quizResult" class="quiz-result"></div>
+      </div>
+    </section>
+
+    <section id="cake" class="section soft-section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Make a wish</span>
+        <h2>A Birthday Cake Just For You <span>🎂</span></h2>
+      </div>
+      <div class="cake-area reveal">
+        <div class="cake">
+          <div class="candle c1"><span></span></div>
+          <div class="candle c2"><span></span></div>
+          <div class="candle c3"><span></span></div>
+          <div class="cake-top"></div>
+          <div class="cake-middle"></div>
+          <div class="cake-bottom"></div>
+        </div>
+        <button id="wishBtn" class="primary-btn">Make a Wish ✨</button>
+        <p id="wishMessage"></p>
+      </div>
+    </section>
+
+    <section id="surprise" class="section final-section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">One last thing...</span>
+        <h2>Ready for the Final Surprise?</h2>
+        <button id="finalBtn" class="surprise-btn" style="padding: 6px 12px; font-size: 10px; width: auto;">
+  ✨ ONE LAST SURPRISE ✨
+</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="closeLightbox" class="close-btn" aria-label="Close">×</button>
+    <button id="prevPhoto" class="photo-nav prev" aria-label="Previous">‹</button>
+    <img id="lightboxImg" src="" alt="Memory">
+    <div class="lightbox-caption"><h3 id="lightboxCaption"></h3><span id="lightboxDate"></span></div>
+    <button id="nextPhoto" class="photo-nav next" aria-label="Next">›</button>
+  </div>
+  <div id="finalOverlay" class="final-overlay">
+
+  <canvas id="fireworks"></canvas>
+
+  <div class="final-content">
+
+    <!-- Ring -->
+    <div class="proposal-ring">💍</div>
+
+    <!-- Heart -->
+    <div class="big-heart">♥</div>
+
+    <!-- Emotional message -->
+    <div class="final-text" id="finalText"></div>
+
+    <!-- Proposal question -->
+    <div id="proposalQuestion" class="proposal-question">
+      Will you be mine forever? 💍❤️
+    </div>
+
+    <!-- Buttons -->
+    <div id="proposalButtons" class="proposal-buttons">
+
+      <button id="yesBtn" class="yes-btn">
+        YES, ALWAYS ❤️
+      </button>
+
+      <button id="backHomeBtn" class="back-home-btn">
+        🏠 Back to Beginning
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+
+</html>
